@@ -25,32 +25,27 @@ homebrew 类似mac下的apt-get,yum，更多信息查看 [homebrew](http://brew.
 ### 安装php-fpm
 mac中已经自带了php-fpm，只要修改下配置启动下就行了
 
-`sudo mv /private/etc/php-fpm.conf.default /private/etc/php-fpm.conf && sudo vim /php-fpm.conf`
+    sudo mv /private/etc/php-fpm.conf.default /private/etc/php-fpm.conf && sudo vim /php-fpm.conf
 
 php-fpm的日志配置默认是/usr/var/log，但mac下并没有这个目录，启动的时候会报错
 找到 error_log配置，改为 error_log = /usr/local/var/log/php-fpm.log
 
 ### 配置nginx支持php
 
-`sudo vim /usr/local/etc/nginx/nginx.conf`
+    sudo vim /usr/local/etc/nginx/nginx.conf
 
-`
+    server{
+        listen 8080; //监听端口
+        server_name localhost; 
+        root /Users/admin/project/www;  //php项目目录，根据自己机器情况修改
 
-server{
-    listen 8080; //监听端口
-    server_name localhost; 
-    root /Users/admin/project/www;  //php项目目录，根据自己机器情况修改
+        access_log /usr/local/var/log/nginx/8080.access.log;
+        error_log /usr/local/var/log/nginx/8080.error.log;
 
-    access_log /usr/local/var/log/nginx/8080.access.log;
-    error_log /usr/local/var/log/nginx/8080.error.log;
-
-     location ~ \.php$ {
-            fastcgi_pass   127.0.0.1:9000;  //根据php-fpm.conf的listen配置 可以是unix socket也可以是TCP socket
-            fastcgi_index  index.php;
-            fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;   //注意这里要把默认的/scripts 改为 $doucment_root否则会报错
-            include        fastcgi_params;
-     }
-}
-
-
-`
+         location ~ \.php$ {
+                fastcgi_pass   127.0.0.1:9000;  //根据php-fpm.conf的listen配置 可以是unix socket也可以是TCP socket
+                fastcgi_index  index.php;
+                fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;   //注意这里要把默认的/scripts 改为 $doucment_root否则会报错
+                include        fastcgi_params;
+         }
+    }
