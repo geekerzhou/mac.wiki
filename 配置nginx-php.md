@@ -25,10 +25,15 @@ homebrew 类似mac下的apt-get,yum，更多信息查看 [homebrew](http://brew.
 ### 安装php-fpm
 mac中已经自带了php-fpm，只要修改下配置启动下就行了
 
-    sudo mv /private/etc/php-fpm.conf.default /private/etc/php-fpm.conf && sudo vim /private/etc/php-fpm.conf
+    sudo mv /private/etc/php-fpm.conf.default /private/etc/php-fpm.conf
+    sudo vim /private/etc/php-fpm.conf
 
 php-fpm的日志配置默认是/usr/var/log，但mac下并没有这个目录，启动的时候会报错
 找到 error_log配置，改为 error_log = /usr/local/var/log/php-fpm.log
+
+php.ini也放在/private/etc目录下
+
+    sudo mv /private/etc/php.ini.default /private/etc/php.ini
 
 php-fpm 不支持重启，可用以下命令重启
 
