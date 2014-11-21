@@ -34,6 +34,8 @@ php-fpm 不支持重启，可用以下命令重启
 
     killall php-fpm && php-fpm
 
+也可以参考[这篇文章](http://www.jb51.net/article/42715.htm)用脚本重启
+
 ### 配置nginx支持php
 
     sudo vim /usr/local/etc/nginx/nginx.conf
