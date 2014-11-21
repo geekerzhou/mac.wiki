@@ -1,1 +1,2 @@
-Welcome to the mac wiki!
+### php
+ * [[配置nginx php]]
