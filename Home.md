@@ -1,2 +1,2 @@
 ### php
- * [[配置nginx php]]
+ * [[配置php nginx mysql]]
