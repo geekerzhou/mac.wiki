@@ -66,3 +66,12 @@ php-fpm 不支持重启，可用以下命令重启
                 include        fastcgi_params;
          }
     }
+
+### 安装mysql
+
+安装
+    brew install mysql
+启动
+    mysql.server start
+
+默认密码为空
