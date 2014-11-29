@@ -52,24 +52,28 @@ php-fpm 不支持重启，可用以下命令重启
     sudo vim /usr/local/etc/nginx/nginx.conf
 
     server{
-        listen 8080; //监听端口
+        listen 8080;
         server_name localhost; 
-        root /Users/admin/project/www;  //php项目目录，根据自己机器情况修改
+        root /Users/admin/project/www;
 
         access_log /usr/local/var/log/nginx/8080.access.log;
         error_log /usr/local/var/log/nginx/8080.error.log;
 
          location ~ \.php$ {
-                fastcgi_pass   127.0.0.1:9000;  //根据php-fpm.conf的listen配置 可以是unix socket也可以是TCP socket
+                fastcgi_pass   127.0.0.1:9000;
                 fastcgi_index  index.php;
-                fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;   //注意这里要把默认的/scripts 改为 $doucment_root否则会报错
+                fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
                 include        fastcgi_params;
          }
     }
 
+
+
  > 让nginx已当前登陆身份运行可以直接访问主目录下的文件，避免恼人的权限问题
 
-     user=admin(这里改为实际登录的用户)
+     user admin staff;
+ 
+ 这里改为实际的登录用户名和群组
 
 ### 安装mysql
 
