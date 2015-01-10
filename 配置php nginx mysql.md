@@ -47,7 +47,7 @@ php.ini也放在/private/etc目录下
 
 php-fpm 不支持重启，可用以下命令重启
 
-    killall php-fpm && php-fpm
+    killall php-fpm && sudo php-fpm
 
 也可以参考[这篇文章](http://www.jb51.net/article/42715.htm)用脚本重启
 
