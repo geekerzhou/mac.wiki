@@ -2,13 +2,17 @@
 
 > 如果操作过程中遇到任何问题，任何需要补充的，请留言，立志打造一个高可用、零bug、不挖坑的最简单教程
 
+### 安装xcode命令行工具
+
+    xcode-select --install
+
+ > 这个需要花比较长的时间，但很关键，如果不先装这个工具，各种折腾各种错，笔者就是饱受其害
+
 ### 安装homebrew
 
 homebrew 类似mac下的apt-get,yum，更多信息查看 [homebrew](http://brew.sh/)
 
 `ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
-
-> 需要先安装xcode，去app store下载吧
 
 ### 安装nginx
 
