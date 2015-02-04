@@ -23,7 +23,7 @@ homebrew 类似mac下的apt-get,yum，更多信息查看 [homebrew](http://brew.
 `sudo nginx`
 * 重新加载配置|重启|停止|退出 nginx
 
-`nginx -s reload|reopen|stop|quit`
+`sudo nginx -s reload|reopen|stop|quit`
 * 测试配置是否有语法错误
 
 `nginx -t`
